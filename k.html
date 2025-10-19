@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Cuts - Cuted Vegetables</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & Base */
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior: smooth; }
+body { font-family: 'Roboto', sans-serif; background-color:#f4fdf5; color:#155724; line-height:1.6; }
+
+/* Navbar */
+nav { position:sticky; top:0; background: #28a745; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; z-index:100; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+nav a { color:white; margin:0 15px; font-weight:500; transition:0.3s; }
+nav a:hover { color:#d4ffd6; }
+nav .logo { font-size:1.5rem; font-weight:700; }
+
+/* Hero Banner */
+.hero { background: linear-gradient(to right, #28a745cc, #218838cc), url('https://tse3.mm.bing.net/th/id/OIP.9HjTj8TBUrUuM8ILcT7RxwHaFj?pid=Api&P=0&h=220') center/cover no-repeat; color:white; text-align:center; padding:120px 20px; border-radius:0 0 40px 40px; }
+.hero h1 { font-size:3rem; font-weight:700; margin-bottom:20px; text-shadow:2px 2px 8px rgba(0,0,0,0.5); }
+.hero p { font-size:1.3rem; margin-bottom:30px; text-shadow:1px 1px 5px rgba(0,0,0,0.5); }
+.hero .cta { background:#25D366; color:white; padding:15px 35px; font-weight:600; border-radius:8px; font-size:1.1rem; transition:0.3s; }
+.hero .cta:hover { background:#1ebe57; }
+
+/* Slider */
+.slider { position:relative; max-width:900px; margin:60px auto; overflow:hidden; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+.slides { display:flex; transition: transform 0.5s ease-in-out; }
+.slides img { width:100%; border-radius:16px; }
+.prev, .next { position:absolute; top:50%; transform:translateY(-50%); background-color:rgba(0,0,0,0.5); color:white; font-size:2rem; padding:12px; border:none; border-radius:50%; cursor:pointer; transition:0.3s; }
+.prev:hover, .next:hover { background-color:rgba(0,0,0,0.7); }
+.prev { left:20px; }
+.next { right:20px; }
+
+/* Main Content */
+.container { max-width:1000px; margin:40px auto; padding:20px; }
+
+/* Section Styling */
+section { background:white; padding:40px; border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,0.1); margin-bottom:40px; opacity:0; transform:translateY(40px); transition:0.8s ease-out; }
+section.visible { opacity:1; transform:translateY(0); }
+
+/* Typography */
+h2 { color:#155724; font-size:2rem; margin-bottom:20px; }
+p { font-size:1.1rem; line-height:1.8; }
+ul { list-style:none; padding-left:0; }
+li { margin-bottom:12px; font-size:1.1rem; }
+.special-offer { color:#d63384; font-weight:600; }
+
+/* Contact */
+.contact { text-align:center; margin-top:20px; }
+.contact a { display:inline-block; margin:10px; padding:14px 30px; font-weight:600; border-radius:8px; transition:0.3s; }
+.contact a.phone { background-color:#28a745; color:white; }
+.contact a.phone:hover { background-color:#218838; }
+.contact a.whatsapp { background-color:#25D366; color:white; }
+.contact a.whatsapp:hover { background-color:#1ebe57; }
+
+/* Form */
+form { background:#e2f0d9; padding:25px; border-radius:12px; }
+form input, form select, form textarea, form button { width:100%; padding:14px; margin:10px 0; border-radius:8px; border:1px solid #ccc; font-size:1rem; }
+form button { background:#25D366; color:white; font-weight:600; cursor:pointer; border:none; transition:0.3s; }
+form button:hover { background:#1ebe57; }
+
+/* Popup */
+#popup { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000; }
+#popup .popup-content { background:white; padding:30px 40px; border-radius:12px; text-align:center; font-size:1.2rem; color:#155724; box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+#popup button { margin-top:20px; padding:12px 25px; font-size:1rem; border:none; background-color:#28a745; color:white; border-radius:8px; cursor:pointer; transition:0.3s; }
+#popup button:hover { background-color:#218838; }
+
+/* Footer */
+footer { text-align:center; padding:20px; background:#28a745; color:white; border-top:4px solid #218838; }
+
+/* Responsive */
+@media (max-width:768px){
+  .hero h1 { font-size:2rem; }
+  .hero p { font-size:1rem; }
+  .prev, .next { font-size:1.5rem; padding:10px; }
+  nav a { margin:0 8px; font-size:0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Sri Cuts 🥕🥒</div>
+<div class="menu">
+  <a href="#hero">මුල් පිටුව</a>
+  <a href="#pricing">මිල දර්ශනය</a>
+  <a href="#offers">විශේෂ දීමනා</a>
+  <a href="#contact">ඇමතුම්</a>
+</div>
+</nav>
+
+<section class="hero" id="hero">
+<h1>ඔබේ පිරිසිදු, රසවත් එළවළු!</h1>
+<p>නිවසටම සුවපහසු බෙදාහැරීම සහ ලාභදායීව කපපු එළවළු</p>
+<a href="#order" class="cta">දැන් ඇනවුම් කරන්න</a>
+</section>
+
+<div class="slider">
+<div class="slides">
+<img src="https://tse3.mm.bing.net/th/id/OIP.9HjTj8TBUrUuM8ILcT7RxwHaFj?pid=Api&P=0&h=220" alt="Vegetable 1">,
+
+<img src="https://tse4.mm.bing.net/th/id/OIP.1p_x5alexGiwAFHg8ccDwAHaEK?pid=Api&P=0&h=220" alt="Vegetable 2">,
+<img src="https://tse4.mm.bing.net/th/id/OIP.O7RVkxmAHuh6KQY8qLJ3JgHaDt?pid=Api&P=0&h=220" alt="Vegetable 3">,
+<img src="https://tse2.mm.bing.net/th/id/OIP.kclcljoKAPEKslmkOQlNsQHaEJ?pid=Api&P=0&h=220" alt="Vegetable 4">,
+<img src="https://tse3.mm.bing.net/th/id/OIP.Srl9D9f4Pt9zKVp3o1MGJgHaFx?pid=Api&P=0&h=220" alt="Vegetable 5">
+</div>
+<button class="prev">&#10094;</button>
+<button class="next">&#10095;</button>
+</div>
+
+<div class="container">
+<section id="pricing">
+<h2>🥦 මිල දර්ශනය</h2>
+<ul>
+<li>කැරට් (Carrot) - රු. 150 / 500g</li>
+<li>වට්ටක්කා (Cucumber) - රු. 120 / 500g</li>
+<li>රතු බෝංචි (Red Beans) - රු. 200 / 500g</li>
+<li>මුළු එළවළු කට්ටලය - රු. 500</li>
+</ul>
+</section>
+
+<section id="offers">
+<h2>🎉 විශේෂ දීමනා</h2>
+<ul>
+<li class="special-offer">නිවසටම නොමිලේ බෙදාහැරීම</li>
+<li>10kg ඉක්මවන ඇනවුම් සඳහා 5% වට්ටම්</li>
+<li>අලුත්ම එළවළු සෑම සතියේම ලබා ගැනීමේ හැකියාව</li>
+</ul>
+</section>
+
+<section id="contact">
+<h2>📞 අප අමතා ඇනවුම් කරන්න</h2>
+<a href="tel:0711196563" class="phone">දුරකථන අංකය: 0711196563</a>
+<a href="https://wa.me/94711196563" class="whatsapp">WhatsApp හරහා ඇනවුම් කරන්න</a>
+</section>
+
+<section id="order">
+<form id="orderForm">
+<h2>📝 ඔබේ ඇනවුම WhatsApp හරහා යවන්න</h2>
+<input type="text" id="name" placeholder="ඔබේ නම" required>
+<input type="tel" id="phone" placeholder="දුරකථන අංකය" required>
+<select id="vegetable" required>
+<option value="">එළවළු තෝරන්න</option>
+<option value="කැරට්">කැරට් (Carrot)</option>
+<option value="වට්ටක්කා">වට්ටක්කා (Cucumber)</option>
+<option value="රතු බෝංචි">රතු බෝංචි (Red Beans)</option>
+<option value="මුළු එළවළු කට්ටලය">මුළු එළවළු කට්ටලය</option>
+</select>
+<input type="number" id="quantity" placeholder="ප්‍රමාණය (ග්‍රෑම්/ක්‍රම)" required>
+<textarea id="notes" placeholder="අමතර සටහන් (ඇතිනම්)"></textarea>
+<button type="submit">WhatsApp හරහා ඇනවුම යවන්න</button>
+</form>
+</section>
+</div>
+
+<div id="popup">
+<div class="popup-content">
+✅ ඔබේ ඇනවුම සාර්ථකයි! <br>අපි ඉක්මනින් ඔබට පිළිතුරු දෙමු.
+<br><button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<footer>
+© 2025 Sri Cuts - Cuted Vegetables
+</footer>
+
+<script>
+/* Form Submission & Popup */
+const form = document.getElementById('orderForm');
+const popup = document.getElementById('popup');
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const vegetable = document.getElementById('vegetable').value;
+    const quantity = document.getElementById('quantity').value;
+    const notes = document.getElementById('notes').value;
+
+    const message = `හෙලෝ! මම ${name}. මගේ දුරකථන අංකය: ${phone}. මම ඇනවුම් කරන එළවළු: ${vegetable}, ප්‍රමාණය: ${quantity}. අමතර සටහන්: ${notes}`;
+    const whatsappURL = `https://wa.me/94711196563?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, '_blank');
+    popup.style.display = 'flex';
+    form.reset();
+});
+function closePopup() { popup.style.display = 'none'; }
+
+/* Slider */
+let slideIndex = 0;
+const slidesContainer = document.querySelector('.slides');
+const slides = document.querySelectorAll('.slides img');
+const totalSlides = slides.length;
+
+document.querySelector('.next').addEventListener('click', function(){ slideIndex = (slideIndex+1)%totalSlides; updateSlide(); });
+document.querySelector('.prev').addEventListener('click', function(){ slideIndex = (slideIndex-1+totalSlides)%totalSlides; updateSlide(); });
+function updateSlide() { slidesContainer.style.transform = `translateX(-${slideIndex*100}%)`; }
+setInterval(() => { slideIndex = (slideIndex+1)%totalSlides; updateSlide(); }, 5000);
+
+/* Scroll Animations */
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); } });
+},{ threshold:0.2 });
+sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
